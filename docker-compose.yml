@@ -1,0 +1,24 @@
+services:
+  todo-py39:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.py39
+    image: todo-app:py3.9
+    container_name: todo-py39
+    ports:
+      - "5009:5000"
+    environment:
+      - PORT=5000
+    restart: unless-stopped
+
+  todo-py312:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.py312
+    image: todo-app:py3.12
+    container_name: todo-py312
+    ports:
+      - "5012:5000"
+    environment:
+      - PORT=5000
+    restart: unless-stopped
